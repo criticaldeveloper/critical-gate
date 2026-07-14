@@ -8,7 +8,8 @@ const defaultRepos = [
   "C:/dev/criticaldeveloper-blog",
   "C:/dev/criticaldeveloper-ft",
   "C:/dev/diegolopes-ft",
-  "C:/dev/tamagotchi"
+  "C:/dev/tamagotchi",
+  "C:/dev/when-is-ufc"
 ];
 const defaultJsonOutput = "artifacts/dogfood/evidence-summary.json";
 const defaultMarkdownOutput = "docs/dogfood-evidence-summary.md";

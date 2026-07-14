@@ -30,6 +30,7 @@ The aggregator currently reads these local project evidence roots:
 | `criticaldeveloper-ft`   | `C:/dev/criticaldeveloper-ft/docs/critical-gate-evidence/`   | UI calibration replay, upgrade evidence, missed-review labels |
 | `diegolopes-ft`          | `C:/dev/diegolopes-ft/docs/critical-gate-evidence/`          | Fresh static Astro website dogfood and repair-loop discipline |
 | `tamagotchi`             | `C:/dev/tamagotchi/docs/critical-gate-evidence/`             | Fresh desktop app dogfood source for Tauri/React/Pixi work    |
+| `when-is-ufc`            | `C:/dev/when-is-ufc/docs/critical-gate-evidence/`            | Fresh Astro data/UI dogfood source                            |
 
 Raw evidence stays in the project that produced it. This repo keeps aggregate summaries, analysis
 docs, and fixtures so package-level claims are auditable without copying every raw report.
@@ -144,6 +145,8 @@ After every new dogfood batch:
 
 ## Current Open Evidence Gaps
 
+- `when-is-ufc` is configured as a fresh Astro data/UI source but has no reviewed task evidence
+  yet. Collect the first real implementation cycles before drawing detector conclusions from it.
 - Repair-loop evidence has started, but the sample is still thin. Keep collecting scoped repair
   prompts, rerun reports, and human-accepted repair outcomes across different task types.
 - `diegolopes-ft` has expanded fresh-project static Astro evidence. The strongest current package

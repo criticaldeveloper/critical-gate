@@ -1,27 +1,27 @@
 # Dogfood Evidence Summary
 
-Generated: 2026-07-14T10:57:56.437Z
+Generated: 2026-07-14T12:36:13.305Z
 
 ## Overview
 
-- Repositories: 5
-- Labeled reports: 172
+- Repositories: 6
+- Labeled reports: 178
 - Useful findings: 386
-- False-positive finding instances: 955
+- False-positive finding instances: 960
 - Missed findings: 68
-- Fixture-needed reports: 81
+- Fixture-needed reports: 82
 - Fixture-created reports: 51
 - Repair attempts captured: 6
 - Repair reruns captured: 6
 - Repairs passing rerun: 6
-- Missed-finding reviews captured: 140
+- Missed-finding reviews captured: 146
 
 ## Run Labels
 
 - mixed: 44
-- clean: 34
+- clean: 39
 - useful: 31
-- false-positive: 11
+- false-positive: 12
 - pass-with-reviewed-observations: 9
 - reviewed-observations: 7
 - clean-reviewed: 6
@@ -42,17 +42,17 @@ Generated: 2026-07-14T10:57:56.437Z
 
 ## Detector Frequency
 
-- expected-companions: 127
-- blast-radius: 101
+- expected-companions: 132
+- blast-radius: 107
 - scope: 68
 - test-weakening: 59
 - secret-path: 55
 - config-change: 52
 - dependency: 50
-- repository-intelligence: 28
-- intent-verification: 26
+- repository-intelligence: 33
+- intent-verification: 32
 - api-surface: 23
-- dependency-addition: 14
+- dependency-addition: 20
 - expected-artifacts: 6
 - rewrite: 6
 - invariant-coverage: 3
@@ -69,16 +69,17 @@ Generated: 2026-07-14T10:57:56.437Z
 - Repairs passing rerun: 6
 - Repairs scoped to task: 51
 - Repairs scoped to repair contract: 49
-- Missed-finding reviews captured: 140
+- Missed-finding reviews captured: 146
 - Reports still missing missed-finding review: 32
 
 ## Repositories
 
-- critical-components: 19 reports; useful findings 89; false-positive findings 18; missed findings 2; fixture-needed reports 5; repair attempts 0; missed-finding reviews 7.
-- criticaldeveloper-blog: 21 reports; useful findings 12; false-positive findings 103; missed findings 1; fixture-needed reports 16; repair attempts 0; missed-finding reviews 7.
-- criticaldeveloper-ft: 26 reports; useful findings 16; false-positive findings 38; missed findings 0; fixture-needed reports 2; repair attempts 0; missed-finding reviews 20.
-- diegolopes-ft: 49 reports; useful findings 40; false-positive findings 157; missed findings 0; fixture-needed reports 11; repair attempts 4; missed-finding reviews 49.
-- tamagotchi: 57 reports; useful findings 229; false-positive findings 639; missed findings 65; fixture-needed reports 47; repair attempts 2; missed-finding reviews 57.
+- critical-components: 20 reports; useful findings 89; false-positive findings 18; missed findings 2; fixture-needed reports 5; repair attempts 0; missed-finding reviews 8.
+- criticaldeveloper-blog: 22 reports; useful findings 12; false-positive findings 103; missed findings 1; fixture-needed reports 16; repair attempts 0; missed-finding reviews 8.
+- criticaldeveloper-ft: 27 reports; useful findings 16; false-positive findings 38; missed findings 0; fixture-needed reports 2; repair attempts 0; missed-finding reviews 21.
+- diegolopes-ft: 50 reports; useful findings 40; false-positive findings 157; missed findings 0; fixture-needed reports 11; repair attempts 4; missed-finding reviews 50.
+- tamagotchi: 58 reports; useful findings 229; false-positive findings 639; missed findings 65; fixture-needed reports 47; repair attempts 2; missed-finding reviews 58.
+- when-is-ufc: 1 reports; useful findings 0; false-positive findings 5; missed findings 0; fixture-needed reports 1; repair attempts 0; missed-finding reviews 1.
 
 ## Reports
 
@@ -103,6 +104,7 @@ Generated: 2026-07-14T10:57:56.437Z
 - `174126-implement-production-ready-ds-drawer-with-directional-velocity-snap-settling-nes`: mixed; findings 3; false positives 1; fixture needed yes; repair attempted not recorded; missed reviewed yes.
 - `113652-i-want-to-implement-a-new-component-called-qrcode-with-all-the-needed-options-fo`: mixed; findings 3; false positives 1; fixture needed no; repair attempted not recorded; missed reviewed yes.
 - `122822-i-want-to-develop-a-new-component-called-contextmenu-base-its-functionality-and-`: mixed; findings 7; false positives 5; fixture needed yes; repair attempted not recorded; missed reviewed yes.
+- `123533-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 
 ### criticaldeveloper-blog
 
@@ -127,6 +129,7 @@ Generated: 2026-07-14T10:57:56.437Z
 - `181659-publish-critical-gate-2-8-0-task-contract-release-post-and-update-related-synaps`: pass-with-false-positive-intent-verification; findings 2; false positives 2; fixture needed yes; repair attempted not recorded; missed reviewed yes.
 - `182748-update-critical-gate-evidence-export-workflow-for-task-contracts-and-check-conte`: pass-with-useful-contract-evidence-and-false-positive-companions; findings 6; false positives 5; fixture needed yes; repair attempted not recorded; missed reviewed yes.
 - `122436-create-the-agentic-browsing-and-pagespeed-insights-article-and-apply-its-follow-`: pass-with-useful-artifact-observation-negation-false-positives-and-missed-synapse-workflow; findings 4; false positives 3; fixture needed yes; repair attempted not recorded; missed reviewed yes.
+- `123533-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 
 ### criticaldeveloper-ft
 
@@ -156,6 +159,7 @@ Generated: 2026-07-14T10:57:56.437Z
 - `194927-i-want-to-add-new-information-in-the-about-section-with-internationalized-text-c`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 - `200637-in-the-about-hobbyproject-elements-remove-the-blue-icon-and-change-it-for-a-simp`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 - `201144-fix-the-problem-type-text-discovered-html-css-starting-the-real-coding-journey-m`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
+- `123533-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 
 ### diegolopes-ft
 
@@ -208,6 +212,7 @@ Generated: 2026-07-14T10:57:56.437Z
 - `195722-update-homepage-seo-title-description-and-social-preview-alt-text`: clean-reviewed; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 - `195751-add-second-youtube-fight-moment-existing-data-model`: false-positive-reviewed; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
 - `192704-i-want-to-include-a-loader-for-all-the-content-of-the-site-to-prevent-sloopy-loa`: false-positive-reviewed; findings 5; false positives 5; fixture needed yes; repair attempted no; missed reviewed yes.
+- `123534-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
 
 ### tamagotchi
 
@@ -268,3 +273,8 @@ Generated: 2026-07-14T10:57:56.437Z
 - `104533-add-offline-sleep-grace-so-a-clean-pet-with-lights-off-can-survive-a-normal-over`: false-positive; findings 8; false positives 2; fixture needed yes; repair attempted no; missed reviewed yes.
 - `105153-document-overnight-care-behavior-so-users-know-a-clean-sleeping-pet-with-lights-`: false-positive; findings 1; false positives 1; fixture needed yes; repair attempted no; missed reviewed yes.
 - `105752-fix-the-shell-context-menu-so-it-opens-at-the-exact-right-click-position-and-rem`: false-positive; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
+- `123534-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
+
+### when-is-ufc
+
+- `123534-configure-critical-gate-2-10-1-observe-only-evidence-tracking`: false-positive; findings 5; false positives 5; fixture needed yes; repair attempted no; missed reviewed yes.
