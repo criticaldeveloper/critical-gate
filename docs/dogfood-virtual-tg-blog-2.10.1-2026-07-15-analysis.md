@@ -2,13 +2,13 @@
 
 ## Scope
 
-This review covers 11 newly collected Critical Gate 2.10.1 runs:
+This review covers 12 newly collected Critical Gate 2.10.1 runs:
 
 | Repository               | Reports | Findings | Useful | False positives | Missed | Repair attempts |
 | ------------------------ | ------: | -------: | -----: | --------------: | -----: | --------------: |
-| `tamagotchi`             |       5 |       16 |      0 |              16 |      0 |               0 |
+| `tamagotchi`             |       6 |       19 |      0 |              19 |      0 |               0 |
 | `criticaldeveloper-blog` |       6 |       40 |      0 |              40 |      0 |               0 |
-| **Total**                |  **11** |   **56** |  **0** |          **56** |  **0** |           **0** |
+| **Total**                |  **12** |   **59** |  **0** |          **59** |  **0** |           **0** |
 
 Every run passed. The labels are complete, use Critical Gate 2.10.1, and record an explicit
 missed-finding review.
@@ -17,12 +17,12 @@ missed-finding review.
 
 | Detector                  | False positives | Main pattern                                                                                                       |
 | ------------------------- | --------------: | ------------------------------------------------------------------------------------------------------------------ |
-| `blast-radius`            |              30 | Explicit icons, screenshots, downloads, post media, and prior evidence were split into unexpected clusters.        |
+| `blast-radius`            |              32 | Explicit icons, screenshots, downloads, post media, and prior evidence were split into unexpected clusters.        |
 | `repository-intelligence` |              13 | Co-change history treated intentional docs, content synapses, and release files as suspicious.                     |
 | `scope`                   |               5 | Reciprocal synapse edits and evidence support files were treated as unrelated to the post task.                    |
 | `expected-companions`     |               3 | Existing `.test.ts` files were not accepted for `.tsx` components, and Cargo files prompted a JavaScript lockfile. |
 | `api-surface`             |               2 | A component signature edit was reported as removing and adding the same export.                                    |
-| `intent-verification`     |               2 | Release/config tasks produced missing dependency or config-tooling findings despite explicit intent.               |
+| `intent-verification`     |               3 | Release/config tasks produced missing dependency or config-tooling findings despite explicit intent.               |
 | `secret-path`             |               1 | A distributable NSIS executable was scanned as if it were source text containing a secret assignment.              |
 
 ## Strongest Calibration Signals
@@ -44,7 +44,7 @@ before that decision.
 
 ### Explicit task artifacts
 
-Thirty blast-radius findings concerned files directly implied by the task: Tauri icons, release
+Thirty-two blast-radius findings concerned files directly implied by the task: Tauri icons, release
 configuration, screenshots, post media, article downloads, and their owning content files. Typed
 artifact relationships and explicit task-contract paths should connect these files before cluster
 scoring. Broadly suppressing assets would hide real unrelated binary or media additions.

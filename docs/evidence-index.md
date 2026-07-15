@@ -44,7 +44,7 @@ docs, and fixtures so package-level claims are auditable without copying every r
 | `docs/dogfood-diegolopes-ft-2026-06-30-analysis.md`          | Fresh static Astro site evidence and expected-companion calibration target |
 | `docs/dogfood-critical-components-2.10.0-analysis.md`        | QR Code and Context Menu 2.10.0 evidence, decisions, and regressions       |
 | `docs/dogfood-multi-repo-2.10.0-2026-07-14-analysis.md`      | 53-run FT, Diego Lopes, and Tamagotchi companion calibration batch         |
-| `docs/dogfood-virtual-tg-blog-2.10.1-2026-07-15-analysis.md` | 11-run Tamagotchi and Blog 2.10.1 false-positive calibration batch         |
+| `docs/dogfood-virtual-tg-blog-2.10.1-2026-07-15-analysis.md` | 12-run Tamagotchi and Blog 2.10.1 false-positive calibration batch         |
 | `docs/dogfood-evidence-plan.md`                              | Evidence strategy, labeling protocol, and repair-loop rubric               |
 | `docs/dogfood-mv-ft-2026-06-19.md`                           | Historical manual dogfood report                                           |
 | `docs/dogfood-ky-2026-06-18.md`                              | Historical public-repo dogfood report                                      |

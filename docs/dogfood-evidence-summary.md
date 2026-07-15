@@ -1,20 +1,20 @@
 # Dogfood Evidence Summary
 
-Generated: 2026-07-15T21:33:54.708Z
+Generated: 2026-07-15T21:57:33.152Z
 
 ## Overview
 
 - Repositories: 6
-- Labeled reports: 190
+- Labeled reports: 191
 - Useful findings: 291
-- False-positive finding instances: 745
+- False-positive finding instances: 748
 - Missed findings: 68
-- Fixture-needed reports: 94
+- Fixture-needed reports: 95
 - Fixture-created reports: 51
 - Repair attempts captured: 7
 - Repair reruns captured: 6
 - Repairs passing rerun: 7
-- Missed-finding reviews captured: 158
+- Missed-finding reviews captured: 159
 
 ## Run Labels
 
@@ -23,7 +23,7 @@ Generated: 2026-07-15T21:33:54.708Z
 - useful: 31
 - false-positive: 12
 - pass-with-reviewed-observations: 9
-- accepted-false-positives: 7
+- accepted-false-positives: 8
 - reviewed-observations: 7
 - accepted-false-positive: 6
 - clean-reviewed: 6
@@ -49,15 +49,15 @@ Generated: 2026-07-15T21:33:54.708Z
 
 ## Detector Frequency
 
-- expected-companions: 135
-- blast-radius: 115
-- test-weakening: 66
+- expected-companions: 136
+- blast-radius: 116
+- test-weakening: 67
 - scope: 63
-- config-change: 54
-- secret-path: 53
+- config-change: 55
+- secret-path: 54
 - dependency: 50
+- intent-verification: 42
 - repository-intelligence: 42
-- intent-verification: 41
 - api-surface: 23
 - dependency-addition: 16
 - expected-artifacts: 7
@@ -75,7 +75,7 @@ Generated: 2026-07-15T21:33:54.708Z
 - Repairs passing rerun: 7
 - Repairs scoped to task: 51
 - Repairs scoped to repair contract: 49
-- Missed-finding reviews captured: 158
+- Missed-finding reviews captured: 159
 - Reports still missing missed-finding review: 32
 
 ## Repositories
@@ -84,7 +84,7 @@ Generated: 2026-07-15T21:33:54.708Z
 - criticaldeveloper-blog: 28 reports; useful findings 12; false-positive findings 143; missed findings 1; fixture-needed reports 22; repair attempts 0; missed-finding reviews 14.
 - criticaldeveloper-ft: 27 reports; useful findings 16; false-positive findings 38; missed findings 0; fixture-needed reports 2; repair attempts 0; missed-finding reviews 21.
 - diegolopes-ft: 50 reports; useful findings 40; false-positive findings 157; missed findings 0; fixture-needed reports 11; repair attempts 4; missed-finding reviews 50.
-- tamagotchi: 64 reports; useful findings 134; false-positive findings 384; missed findings 65; fixture-needed reports 53; repair attempts 3; missed-finding reviews 64.
+- tamagotchi: 65 reports; useful findings 134; false-positive findings 387; missed findings 65; fixture-needed reports 54; repair attempts 3; missed-finding reviews 65.
 - when-is-ufc: 1 reports; useful findings 0; false-positive findings 5; missed findings 0; fixture-needed reports 1; repair attempts 0; missed-finding reviews 1.
 
 ## Reports
@@ -292,6 +292,7 @@ Generated: 2026-07-15T21:33:54.708Z
 - `200421-extend-the-tag-triggered-github-release-workflow-to-publish-windows-msi-and-nsis`: accepted-false-positives; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
 - `201404-bump-the-tamagotchi-desktop-release-version-from-0-1-0-to-0-1-1-without-creating`: accepted-false-positives; findings 2; false positives 2; fixture needed yes; repair attempted no; missed reviewed yes.
 - `210335-fix-the-linux-tauri-build-failure-by-encoding-the-32x32-application-icon-as-rgba`: accepted-false-positive; findings 1; false positives 1; fixture needed yes; repair attempted no; missed reviewed yes.
+- `215715-add-a-universal-macos-app-bundle-to-the-tag-triggered-github-release-workflow-us`: accepted-false-positives; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
 
 ### when-is-ufc
 

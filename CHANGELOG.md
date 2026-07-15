@@ -17,7 +17,7 @@ This project follows the versioning policy in `docs/versioning-policy.md`.
 
 ### Changed
 
-- Add 11-run Tamagotchi and Blog 2.10.1 evidence analysis plus focused React test-companion and API
+- Add 12-run Tamagotchi and Blog 2.10.1 evidence analysis plus focused React test-companion and API
   symbol-identity regression fixtures.
 
 ## 2.10.1 - 2026-07-14
