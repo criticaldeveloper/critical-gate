@@ -10,7 +10,12 @@ export const frameworkPacks: FrameworkPack[] = [
       {
         id: "react-component-test",
         whenChanged: "src/**/*.tsx",
-        expectAny: ["src/**/*.test.tsx", "src/**/*.spec.tsx"],
+        expectAny: [
+          "src/**/*.test.ts",
+          "src/**/*.test.tsx",
+          "src/**/*.spec.ts",
+          "src/**/*.spec.tsx"
+        ],
         reason: "React component changes often need matching component tests."
       }
     ]

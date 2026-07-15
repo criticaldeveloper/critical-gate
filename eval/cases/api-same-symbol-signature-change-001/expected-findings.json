@@ -1,0 +1,11 @@
+{
+  "evaluationSet": "development",
+  "sourceRepository": "tamagotchi",
+  "caseType": "false-positive-regression",
+  "labelSource": "docs/critical-gate-evidence/2026-07-15",
+  "frameworkPacks": ["react", "vite"],
+  "publicApiEntrypoints": [],
+  "shouldBlock": false,
+  "expectedFindingCount": 0,
+  "expectedFindings": []
+}

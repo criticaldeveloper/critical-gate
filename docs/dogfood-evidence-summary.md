@@ -1,20 +1,20 @@
 # Dogfood Evidence Summary
 
-Generated: 2026-07-15T10:44:09.084Z
+Generated: 2026-07-15T21:33:54.708Z
 
 ## Overview
 
 - Repositories: 6
-- Labeled reports: 179
+- Labeled reports: 190
 - Useful findings: 291
-- False-positive finding instances: 689
+- False-positive finding instances: 745
 - Missed findings: 68
-- Fixture-needed reports: 83
+- Fixture-needed reports: 94
 - Fixture-created reports: 51
 - Repair attempts captured: 7
 - Repair reruns captured: 6
 - Repairs passing rerun: 7
-- Missed-finding reviews captured: 147
+- Missed-finding reviews captured: 158
 
 ## Run Labels
 
@@ -23,17 +23,23 @@ Generated: 2026-07-15T10:44:09.084Z
 - useful: 31
 - false-positive: 12
 - pass-with-reviewed-observations: 9
+- accepted-false-positives: 7
 - reviewed-observations: 7
+- accepted-false-positive: 6
 - clean-reviewed: 6
-- accepted-false-positive: 5
 - missed: 5
 - reviewed-findings: 4
-- accepted-false-positives: 3
 - false-positive-reviewed: 2
 - repair-required: 2
 - repair-rerun: 2
 - pass-with-false-positive-intent-verification: 1
+- pass-with-reviewed-accumulated-diff-false-positives: 1
+- pass-with-reviewed-content-and-evidence-false-positives: 1
+- pass-with-reviewed-content-download-companion-false-positives: 1
+- pass-with-reviewed-content-synapse-false-positives: 1
+- pass-with-reviewed-nsis-binary-false-positives: 1
 - pass-with-reviewed-observation: 1
+- pass-with-reviewed-static-media-companion-false-positives: 1
 - pass-with-scope-noise: 1
 - pass-with-useful-artifact-observation-negation-false-positives-and-missed-synapse-workflow: 1
 - pass-with-useful-contract-evidence-and-false-positive-companions: 1
@@ -43,17 +49,17 @@ Generated: 2026-07-15T10:44:09.084Z
 
 ## Detector Frequency
 
-- expected-companions: 130
-- blast-radius: 105
-- test-weakening: 63
-- scope: 62
-- config-change: 50
+- expected-companions: 135
+- blast-radius: 115
+- test-weakening: 66
+- scope: 63
+- config-change: 54
+- secret-path: 53
 - dependency: 50
-- secret-path: 49
-- intent-verification: 36
-- repository-intelligence: 34
-- api-surface: 22
-- dependency-addition: 15
+- repository-intelligence: 42
+- intent-verification: 41
+- api-surface: 23
+- dependency-addition: 16
 - expected-artifacts: 7
 - rewrite: 5
 - invariant-coverage: 3
@@ -69,16 +75,16 @@ Generated: 2026-07-15T10:44:09.084Z
 - Repairs passing rerun: 7
 - Repairs scoped to task: 51
 - Repairs scoped to repair contract: 49
-- Missed-finding reviews captured: 147
+- Missed-finding reviews captured: 158
 - Reports still missing missed-finding review: 32
 
 ## Repositories
 
 - critical-components: 20 reports; useful findings 89; false-positive findings 18; missed findings 2; fixture-needed reports 5; repair attempts 0; missed-finding reviews 8.
-- criticaldeveloper-blog: 22 reports; useful findings 12; false-positive findings 103; missed findings 1; fixture-needed reports 16; repair attempts 0; missed-finding reviews 8.
+- criticaldeveloper-blog: 28 reports; useful findings 12; false-positive findings 143; missed findings 1; fixture-needed reports 22; repair attempts 0; missed-finding reviews 14.
 - criticaldeveloper-ft: 27 reports; useful findings 16; false-positive findings 38; missed findings 0; fixture-needed reports 2; repair attempts 0; missed-finding reviews 21.
 - diegolopes-ft: 50 reports; useful findings 40; false-positive findings 157; missed findings 0; fixture-needed reports 11; repair attempts 4; missed-finding reviews 50.
-- tamagotchi: 59 reports; useful findings 134; false-positive findings 368; missed findings 65; fixture-needed reports 48; repair attempts 3; missed-finding reviews 59.
+- tamagotchi: 64 reports; useful findings 134; false-positive findings 384; missed findings 65; fixture-needed reports 53; repair attempts 3; missed-finding reviews 64.
 - when-is-ufc: 1 reports; useful findings 0; false-positive findings 5; missed findings 0; fixture-needed reports 1; repair attempts 0; missed-finding reviews 1.
 
 ## Reports
@@ -130,6 +136,12 @@ Generated: 2026-07-15T10:44:09.084Z
 - `182748-update-critical-gate-evidence-export-workflow-for-task-contracts-and-check-conte`: pass-with-useful-contract-evidence-and-false-positive-companions; findings 6; false positives 5; fixture needed yes; repair attempted not recorded; missed reviewed yes.
 - `122436-create-the-agentic-browsing-and-pagespeed-insights-article-and-apply-its-follow-`: pass-with-useful-artifact-observation-negation-false-positives-and-missed-synapse-workflow; findings 4; false positives 3; fixture needed yes; repair attempted not recorded; missed reviewed yes.
 - `123533-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
+- `112107-write-a-draft-blog-post-about-the-virtual-tamagotchi-project-and-update-relevant`: pass-with-reviewed-content-synapse-false-positives; findings 4; false positives 4; fixture needed yes; repair attempted no; missed reviewed yes.
+- `112837-publish-the-virtual-tamagotchi-article-on-the-blog`: pass-with-reviewed-content-and-evidence-false-positives; findings 6; false positives 6; fixture needed yes; repair attempted no; missed reviewed yes.
+- `113230-add-an-appropriate-unsplash-cover-image-to-the-published-tamagotchi-article`: pass-with-reviewed-accumulated-diff-false-positives; findings 14; false positives 14; fixture needed yes; repair attempted no; missed reviewed yes.
+- `120240-add-the-windows-x64-tamagotchi-installer-download-to-the-published-article`: pass-with-reviewed-nsis-binary-false-positives; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
+- `191830-integrate-working-tamagotchi-captures-throughout-the-application-post`: pass-with-reviewed-static-media-companion-false-positives; findings 11; false positives 11; fixture needed yes; repair attempted no; missed reviewed yes.
+- `213341-add-the-linux-x64-tamagotchi-release-download-to-the-published-article`: pass-with-reviewed-content-download-companion-false-positives; findings 2; false positives 2; fixture needed yes; repair attempted no; missed reviewed yes.
 
 ### criticaldeveloper-ft
 
@@ -275,6 +287,11 @@ Generated: 2026-07-15T10:44:09.084Z
 - `102719-classify-stage-relative-overweight-deaths-accurately-for-the-cause-of-death-scre`: repaired-useful-finding; findings 2; false positives 1; fixture needed no; repair attempted yes; missed reviewed yes.
 - `102853-repair-overweight-death-attribution-without-expanding-the-weight-module-api`: accepted-false-positive; findings 1; false positives 1; fixture needed no; repair attempted no; missed reviewed yes.
 - `104359-combine-the-dead-pet-visualization-with-a-paged-verbose-death-cause-and-persiste`: accepted-false-positives; findings 9; false positives 9; fixture needed yes; repair attempted no; missed reviewed yes.
+- `194237-add-a-github-actions-workflow-that-publishes-linux-deb-and-appimage-releases-wit`: accepted-false-positives; findings 6; false positives 6; fixture needed yes; repair attempted no; missed reviewed yes.
+- `195643-improve-mini-game-directional-feedback-and-final-result-timing`: accepted-false-positives; findings 4; false positives 4; fixture needed yes; repair attempted no; missed reviewed yes.
+- `200421-extend-the-tag-triggered-github-release-workflow-to-publish-windows-msi-and-nsis`: accepted-false-positives; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
+- `201404-bump-the-tamagotchi-desktop-release-version-from-0-1-0-to-0-1-1-without-creating`: accepted-false-positives; findings 2; false positives 2; fixture needed yes; repair attempted no; missed reviewed yes.
+- `210335-fix-the-linux-tauri-build-failure-by-encoding-the-32x32-application-icon-as-rgba`: accepted-false-positive; findings 1; false positives 1; fixture needed yes; repair attempted no; missed reviewed yes.
 
 ### when-is-ufc
 

@@ -280,6 +280,12 @@ Current snapshot behavior:
 - Normal `check` runs load `.critical-gate/api-surface.json` when present.
 - Without a committed snapshot, export findings are limited to resolved public entrypoints when
   package metadata, policy, or fallback index discovery provides public-surface evidence.
+- A readable package manifest that resolves no public entrypoints establishes an application-only
+  surface; exported implementation symbols are not treated as package API. Repositories without
+  package metadata retain conservative line-level fallback checks.
+- Removed and added declarations with the same symbol identity are paired before classification.
+  Known public entrypoints and framework contracts receive one signature-change finding rather
+  than independent removal and addition findings.
 - Snapshotted export removals and signature changes require snapshot, changelog, changeset, or
   migration evidence. Task wording alone is not enough for a committed public contract change.
 - Added exports to a snapshotted entrypoint are reported unless the snapshot or release evidence is
@@ -452,6 +458,8 @@ Initial implementation:
 - Keep React framework companions limited to source/test coverage. Require the Storybook framework
   pack before suggesting stories, and use repository evidence rather than React itself to infer
   styling conventions.
+- Accept `.test.ts`, `.test.tsx`, `.spec.ts`, and `.spec.tsx` as React test companions;
+  tests do not need a JSX extension when they render through helpers.
 - Suppress Critical Gate dogfood and journal Markdown targets. They are post-run review artifacts,
   not implementation companions for historically paired exports or configuration.
 - Suppress history-derived companion prompts for data/content files when the diff only adds another

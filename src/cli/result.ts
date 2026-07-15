@@ -82,7 +82,7 @@ export function createGateResult(
     getConfiguredPublicApiEntrypoints(configResult.config)
   );
   const publicApiEntrypointContext =
-    publicApiEntrypoints.length > 0 ? publicApiEntrypoints : undefined;
+    publicApiEntrypoints.length > 0 || packageJson !== undefined ? publicApiEntrypoints : undefined;
   const apiSnapshot = loadApiSurfaceSnapshot(diffResult.root, io);
   const context: GateResult["context"] = {
     root: diffResult.root,

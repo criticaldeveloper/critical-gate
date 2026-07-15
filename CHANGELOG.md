@@ -6,6 +6,20 @@ This project follows the versioning policy in `docs/versioning-policy.md`.
 
 ## Unreleased
 
+### Fixed
+
+- Accept colocated React `.test.ts` and `.spec.ts` files as test companions for `.tsx`
+  components when tests do not contain JSX.
+- Treat a package manifest with no resolved public entrypoints as evidence that application exports
+  are internal, while preserving fallback export checks for repositories without package metadata.
+- Pair removed and added declarations by symbol before reporting known public-entrypoint or
+  framework-contract signature changes.
+
+### Changed
+
+- Add 11-run Tamagotchi and Blog 2.10.1 evidence analysis plus focused React test-companion and API
+  symbol-identity regression fixtures.
+
 ## 2.10.1 - 2026-07-14
 
 ### Fixed

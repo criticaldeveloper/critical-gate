@@ -186,8 +186,60 @@ function extractSignals(
     return [];
   }
 
-  return file.hunks.flatMap((hunk) =>
-    hunk.lines.flatMap((line) => {
+  const changedExports = getChangedExports(file);
+  const changedSymbols = new Set(
+    changedExports.removed
+      .map((entry) => entry.symbol)
+      .filter(
+        (symbol): symbol is string =>
+          symbol !== undefined && changedExports.added.some((entry) => entry.symbol === symbol)
+      )
+  );
+  const signatureSignals =
+    publicEntrypoint === undefined && !isFrameworkContract
+      ? []
+      : [...changedSymbols].flatMap((symbol): ApiSurfaceSignal[] => {
+          const removed = changedExports.removed.find((entry) => entry.symbol === symbol);
+          const added = changedExports.added.find((entry) => entry.symbol === symbol);
+
+          if (removed === undefined || added === undefined) {
+            return [];
+          }
+
+          return [
+            {
+              id: isFrameworkContract ? "contract-signature-change" : "signature-change",
+              title: isFrameworkContract
+                ? "Framework contract signature changed"
+                : "Public API signature changed",
+              message: isFrameworkContract
+                ? "The diff changes an exported framework contract without visible acknowledgement."
+                : "The diff changes an exported public symbol without visible API acknowledgement.",
+              repair: isFrameworkContract
+                ? "Confirm the framework contract change and document any required migration."
+                : "Confirm the public signature change and add changelog, release note, docs, or explicit task/PR acknowledgement.",
+              severity: "high",
+              confidence: isFrameworkContract ? 0.92 : 0.9,
+              path: file.path,
+              lineNumber: added.lineNumber ?? removed.lineNumber,
+              symbol,
+              content: added.content,
+              data: isFrameworkContract
+                ? {
+                    signal: "contract-signature-change",
+                    contract: "framework",
+                    previousSignature: removed.content.trim()
+                  }
+                : {
+                    signal: "signature-change",
+                    previousSignature: removed.content.trim(),
+                    publicEntrypoint
+                  }
+            }
+          ];
+        });
+  const declarationSignals: ApiSurfaceSignal[] = file.hunks.flatMap((hunk) =>
+    hunk.lines.flatMap((line): ApiSurfaceSignal[] => {
       if (line.kind !== "add" && line.kind !== "delete") {
         return [];
       }
@@ -195,6 +247,14 @@ function extractSignals(
       const exportInfo = getExportInfo(line);
 
       if (exportInfo === undefined) {
+        return [];
+      }
+
+      if (
+        exportInfo.symbol !== undefined &&
+        changedSymbols.has(exportInfo.symbol) &&
+        (publicEntrypoint !== undefined || isFrameworkContract)
+      ) {
         return [];
       }
 
@@ -247,6 +307,8 @@ function extractSignals(
       ];
     })
   );
+
+  return [...signatureSignals, ...declarationSignals];
 }
 
 function getPublicEntrypoint(

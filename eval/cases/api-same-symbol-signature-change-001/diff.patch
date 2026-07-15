@@ -1,0 +1,23 @@
+diff --git a/src/renderer/pixi/PetStage.tsx b/src/renderer/pixi/PetStage.tsx
+index 57b22a0..cb3e0f1 100644
+--- a/src/renderer/pixi/PetStage.tsx
++++ b/src/renderer/pixi/PetStage.tsx
+@@ -1,5 +1,9 @@
+-export function PetStage({ mood }: { mood: string }) {
+-  return <canvas data-mood={mood} />;
++export function PetStage({
++  mood,
++  reaction
++}: {
++  mood: string;
++  reaction?: string;
++}) {
++  return <canvas data-mood={mood} data-reaction={reaction} />;
+ }
+diff --git a/src/renderer/pixi/PetStage.test.tsx b/src/renderer/pixi/PetStage.test.tsx
+index 57b22a0..cb3e0f1 100644
+--- a/src/renderer/pixi/PetStage.test.tsx
++++ b/src/renderer/pixi/PetStage.test.tsx
+@@ -1 +1,2 @@
+ expect(renderStage("happy")).toContain("happy");
++expect(renderStage("happy", "meal")).toContain("meal");

@@ -128,12 +128,36 @@ function validateExpected(id, value) {
     expectedFindingCount: validateOptionalExpectedFindingCount(id, value.expectedFindingCount),
     expectedFindings: value.expectedFindings,
     frameworkPacks: validateOptionalStringArray(id, value.frameworkPacks, "frameworkPacks"),
+    publicApiEntrypoints: validatePublicApiEntrypoints(id, value.publicApiEntrypoints),
     monorepo: validateMonorepo(id, value.monorepo),
     repositoryProfile: validateRepositoryProfile(id, value.repositoryProfile),
     allowedExtraDetectors: Array.isArray(value.allowedExtraDetectors)
       ? value.allowedExtraDetectors.filter((entry) => typeof entry === "string")
       : []
   };
+}
+
+function validatePublicApiEntrypoints(id, value) {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (
+    !Array.isArray(value) ||
+    !value.every(
+      (entry) =>
+        typeof entry === "object" &&
+        entry !== null &&
+        typeof entry.path === "string" &&
+        typeof entry.source === "string"
+    )
+  ) {
+    throw new Error(
+      `${id}: publicApiEntrypoints must contain entries with path and source strings.`
+    );
+  }
+
+  return value;
 }
 
 function validateMonorepo(id, value) {
@@ -237,12 +261,14 @@ function evaluateCase(evaluationCase) {
   const detectorContext =
     evaluationCase.expected.repositoryProfile === undefined &&
     evaluationCase.expected.frameworkPacks === undefined &&
+    evaluationCase.expected.publicApiEntrypoints === undefined &&
     evaluationCase.expected.monorepo === undefined &&
     evaluationCase.taskContract === undefined
       ? undefined
       : {
           repositoryProfile: evaluationCase.expected.repositoryProfile,
           frameworkPacks: evaluationCase.expected.frameworkPacks,
+          publicApiEntrypoints: evaluationCase.expected.publicApiEntrypoints,
           monorepo: evaluationCase.expected.monorepo,
           taskContract: evaluationCase.taskContract
         };

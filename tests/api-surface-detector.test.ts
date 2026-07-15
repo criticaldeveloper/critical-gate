@@ -365,6 +365,61 @@ index 57b22a0..cb3e0f1 100644
     });
   });
 
+  it("does not report an internal same-symbol signature edit when public entrypoints are known", () => {
+    const diff = parse(`diff --git a/src/renderer/PetStage.tsx b/src/renderer/PetStage.tsx
+index 57b22a0..cb3e0f1 100644
+--- a/src/renderer/PetStage.tsx
++++ b/src/renderer/PetStage.tsx
+@@ -1 +1 @@
+-export function PetStage(props: { mood: string }) {}
++export function PetStage(props: { mood: string; reaction?: string }) {}
+`);
+
+    expect(
+      apiSurfaceDetector.run({
+        task,
+        diff,
+        context: {
+          publicApiEntrypoints: []
+        }
+      })
+    ).toEqual([]);
+  });
+
+  it("reports one signature change for a known public entrypoint", () => {
+    const diff = parse(`diff --git a/src/index.ts b/src/index.ts
+index 57b22a0..cb3e0f1 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -1 +1 @@
+-export function validateSignup(input: SignupInput): boolean
++export function validateSignup(input: SignupInput, strict: boolean): boolean
+`);
+
+    const findings = apiSurfaceDetector.run({
+      task,
+      diff,
+      context: {
+        publicApiEntrypoints: [
+          {
+            path: "src/index.ts",
+            source: "package-exports",
+            packageKey: "exports",
+            exportKey: "."
+          }
+        ]
+      }
+    });
+
+    expect(findings).toEqual([
+      expect.objectContaining({
+        id: "api-surface:src/index.ts:signature-change:validateSignup:1",
+        severity: "high",
+        title: "Public API signature changed"
+      })
+    ]);
+  });
+
   it("flags snapshotted public signature changes without contract evidence", () => {
     const diff = parse(`diff --git a/src/index.ts b/src/index.ts
 index 57b22a0..cb3e0f1 100644

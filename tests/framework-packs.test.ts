@@ -137,6 +137,35 @@ index 57b22a0..cb3e0f1 100644
     expect(findings.some((finding) => finding.id.includes("react-component-test"))).toBe(false);
   });
 
+  it("accepts a TypeScript test companion for a TSX component", () => {
+    const diff = parse(`diff --git a/src/components/Button.tsx b/src/components/Button.tsx
+index 57b22a0..cb3e0f1 100644
+--- a/src/components/Button.tsx
++++ b/src/components/Button.tsx
+@@ -1 +1,2 @@
++export function Button() { return <button />; }
+diff --git a/src/components/Button.test.ts b/src/components/Button.test.ts
+index 57b22a0..cb3e0f1 100644
+--- a/src/components/Button.test.ts
++++ b/src/components/Button.test.ts
+@@ -1 +1,2 @@
++expect(Button).toBeDefined();
+`);
+
+    const findings = expectedCompanionsDetector.run({
+      task: {
+        source: "cli",
+        text: "Update Button component"
+      },
+      diff,
+      context: {
+        frameworkPacks: ["react"]
+      }
+    });
+
+    expect(findings.some((finding) => finding.id.includes("react-component-test"))).toBe(false);
+  });
+
   it("does not require external Astro support files for inline style edits", () => {
     const diff =
       parse(`diff --git a/src/components/NowPlaying.astro b/src/components/NowPlaying.astro
