@@ -1,20 +1,20 @@
 # Dogfood Evidence Summary
 
-Generated: 2026-07-14T12:36:13.305Z
+Generated: 2026-07-15T10:44:09.084Z
 
 ## Overview
 
 - Repositories: 6
-- Labeled reports: 178
-- Useful findings: 386
-- False-positive finding instances: 960
+- Labeled reports: 179
+- Useful findings: 291
+- False-positive finding instances: 689
 - Missed findings: 68
-- Fixture-needed reports: 82
+- Fixture-needed reports: 83
 - Fixture-created reports: 51
-- Repair attempts captured: 6
+- Repair attempts captured: 7
 - Repair reruns captured: 6
-- Repairs passing rerun: 6
-- Missed-finding reviews captured: 146
+- Repairs passing rerun: 7
+- Missed-finding reviews captured: 147
 
 ## Run Labels
 
@@ -25,10 +25,10 @@ Generated: 2026-07-14T12:36:13.305Z
 - pass-with-reviewed-observations: 9
 - reviewed-observations: 7
 - clean-reviewed: 6
+- accepted-false-positive: 5
 - missed: 5
-- accepted: 4
-- accepted_with_notes: 4
 - reviewed-findings: 4
+- accepted-false-positives: 3
 - false-positive-reviewed: 2
 - repair-required: 2
 - repair-rerun: 2
@@ -38,38 +38,38 @@ Generated: 2026-07-14T12:36:13.305Z
 - pass-with-useful-artifact-observation-negation-false-positives-and-missed-synapse-workflow: 1
 - pass-with-useful-contract-evidence-and-false-positive-companions: 1
 - pending: 1
+- repaired-useful-finding: 1
 - superseded-by-clean-replay: 1
 
 ## Detector Frequency
 
-- expected-companions: 132
-- blast-radius: 107
-- scope: 68
-- test-weakening: 59
-- secret-path: 55
-- config-change: 52
+- expected-companions: 130
+- blast-radius: 105
+- test-weakening: 63
+- scope: 62
+- config-change: 50
 - dependency: 50
-- repository-intelligence: 33
-- intent-verification: 32
-- api-surface: 23
-- dependency-addition: 20
-- expected-artifacts: 6
-- rewrite: 6
+- secret-path: 49
+- intent-verification: 36
+- repository-intelligence: 34
+- api-surface: 22
+- dependency-addition: 15
+- expected-artifacts: 7
+- rewrite: 5
 - invariant-coverage: 3
-- pattern-violation: 3
-- utility-reinvention: 3
-- existing-solution: 2
 - framework: 1
+- pattern-violation: 1
+- utility-reinvention: 1
 
 ## Repair Loop Evidence
 
-- Repair attempts captured: 6
+- Repair attempts captured: 7
 - Repair prompts captured: 3
 - Repair reruns captured: 6
-- Repairs passing rerun: 6
+- Repairs passing rerun: 7
 - Repairs scoped to task: 51
 - Repairs scoped to repair contract: 49
-- Missed-finding reviews captured: 146
+- Missed-finding reviews captured: 147
 - Reports still missing missed-finding review: 32
 
 ## Repositories
@@ -78,7 +78,7 @@ Generated: 2026-07-14T12:36:13.305Z
 - criticaldeveloper-blog: 22 reports; useful findings 12; false-positive findings 103; missed findings 1; fixture-needed reports 16; repair attempts 0; missed-finding reviews 8.
 - criticaldeveloper-ft: 27 reports; useful findings 16; false-positive findings 38; missed findings 0; fixture-needed reports 2; repair attempts 0; missed-finding reviews 21.
 - diegolopes-ft: 50 reports; useful findings 40; false-positive findings 157; missed findings 0; fixture-needed reports 11; repair attempts 4; missed-finding reviews 50.
-- tamagotchi: 58 reports; useful findings 229; false-positive findings 639; missed findings 65; fixture-needed reports 47; repair attempts 2; missed-finding reviews 58.
+- tamagotchi: 59 reports; useful findings 134; false-positive findings 368; missed findings 65; fixture-needed reports 48; repair attempts 3; missed-finding reviews 59.
 - when-is-ufc: 1 reports; useful findings 0; false-positive findings 5; missed findings 0; fixture-needed reports 1; repair attempts 0; missed-finding reviews 1.
 
 ## Reports
@@ -216,14 +216,6 @@ Generated: 2026-07-14T12:36:13.305Z
 
 ### tamagotchi
 
-- `151610-add-native-tauri-backed-save-persistence-with-browser-fallback`: accepted_with_notes; findings 90; false positives 72; fixture needed yes; repair attempted not recorded; missed reviewed yes.
-- `152122-add-windows-tray-menu-and-close-to-tray-desktop-behavior`: accepted_with_notes; findings 65; false positives 45; fixture needed yes; repair attempted not recorded; missed reviewed yes.
-- `152442-add-deeper-pet-lifecycle-health-recovery-death-and-medicine-behavior`: accepted_with_notes; findings 73; false positives 58; fixture needed yes; repair attempted not recorded; missed reviewed yes.
-- `152855-fix-severe-neglect-mood-so-dirty-exhausted-pets-become-sick`: accepted_with_notes; findings 139; false positives 120; fixture needed yes; repair attempted not recorded; missed reviewed yes.
-- `153516-create-og-tamagotchi-behavior-roadmap-from-tamanalysis-references`: accepted; findings 0; false positives 0; fixture needed no; repair attempted not recorded; missed reviewed yes.
-- `153739-update-og-tamagotchi-roadmap-with-p1-guide-mechanics`: accepted; findings 0; false positives 0; fixture needed no; repair attempted not recorded; missed reviewed yes.
-- `154356-task-1-1-define-canonical-og-tamagotchi-stats-and-units`: accepted; findings 19; false positives 0; fixture needed no; repair attempted not recorded; missed reviewed yes.
-- `154814-task-1-1-define-canonical-og-tamagotchi-stats-and-units-with-branch-workflow-ins`: accepted; findings 5; false positives 0; fixture needed no; repair attempted not recorded; missed reviewed yes.
 - `171241-go-ahead-with-the-next-phase-task-then`: mixed; findings 15; false positives 13; fixture needed yes; repair attempted no; missed reviewed yes.
 - `174111-go-ahead-with-next-one`: mixed; findings 3; false positives 2; fixture needed yes; repair attempted no; missed reviewed yes.
 - `135539-go-ahead-with-next`: mixed; findings 5; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
@@ -274,6 +266,15 @@ Generated: 2026-07-14T12:36:13.305Z
 - `105153-document-overnight-care-behavior-so-users-know-a-clean-sleeping-pet-with-lights-`: false-positive; findings 1; false positives 1; fixture needed yes; repair attempted no; missed reviewed yes.
 - `105752-fix-the-shell-context-menu-so-it-opens-at-the-exact-right-click-position-and-rem`: false-positive; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
 - `123534-upgrade-critical-gate-to-2-10-1-and-update-agent-dogfood-guidance`: clean; findings 0; false positives 0; fixture needed no; repair attempted no; missed reviewed yes.
+- `124603-fix-shell-visual-artifacts-by-keeping-the-body-clipped-center-the-shell-context-`: accepted-false-positive; findings 1; false positives 1; fixture needed yes; repair attempted not recorded; missed reviewed yes.
+- `125143-reduce-tamagotchi-renderer-resource-usage-by-lowering-pixi-render-resolution-and`: accepted-false-positive; findings 1; false positives 1; fixture needed no; repair attempted not recorded; missed reviewed yes.
+- `164914-install-project-dependencies-and-produce-windows-msi-and-nsis-installers`: accepted-false-positive; findings 1; false positives 1; fixture needed no; repair attempted no; missed reviewed yes.
+- `170644-add-readable-cleanliness-and-health-pages-to-the-pet-stats-view-without-crowding`: accepted-false-positive; findings 1; false positives 1; fixture needed yes; repair attempted no; missed reviewed yes.
+- `083604-add-subtle-pixi-animations-and-visible-objects-for-meal-candy-cleaning-medicine-`: accepted-false-positives; findings 6; false positives 6; fixture needed yes; repair attempted no; missed reviewed yes.
+- `102051-add-a-visible-energy-and-rest-status-page-plus-a-dedicated-cause-of-death-messag`: accepted-false-positives; findings 3; false positives 3; fixture needed yes; repair attempted no; missed reviewed yes.
+- `102719-classify-stage-relative-overweight-deaths-accurately-for-the-cause-of-death-scre`: repaired-useful-finding; findings 2; false positives 1; fixture needed no; repair attempted yes; missed reviewed yes.
+- `102853-repair-overweight-death-attribution-without-expanding-the-weight-module-api`: accepted-false-positive; findings 1; false positives 1; fixture needed no; repair attempted no; missed reviewed yes.
+- `104359-combine-the-dead-pet-visualization-with-a-paged-verbose-death-cause-and-persiste`: accepted-false-positives; findings 9; false positives 9; fixture needed yes; repair attempted no; missed reviewed yes.
 
 ### when-is-ufc
 

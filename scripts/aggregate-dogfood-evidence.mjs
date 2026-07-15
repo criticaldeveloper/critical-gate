@@ -8,7 +8,7 @@ const defaultRepos = [
   "C:/dev/criticaldeveloper-blog",
   "C:/dev/criticaldeveloper-ft",
   "C:/dev/diegolopes-ft",
-  "C:/dev/tamagotchi",
+  "C:/dev/virtual-tg-legacy",
   "C:/dev/when-is-ufc"
 ];
 const defaultJsonOutput = "artifacts/dogfood/evidence-summary.json";
